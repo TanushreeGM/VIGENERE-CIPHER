@@ -30,7 +30,39 @@ STEP-8: Repeat the above steps to generate the entire cipher text.
 
 
 ## PROGRAM
-
+```
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+int main()
+{
+char plaintext[100], key[100], ciphertext[100];
+int i, j = 0;
+printf("Enter the plaintext: ");
+fgets(plaintext, sizeof(plaintext), stdin);
+printf("Enter the keyword: ");
+scanf("%s", key);
+for(i = 0; plaintext[i] != '\0'; i++)
+{
+if(isalpha(plaintext[i]))
+{
+char p = toupper(plaintext[i]);
+char k = toupper(key[j % strlen(key)]);
+ciphertext[i] = ((p- 'A' + k- 'A') % 26) + 'A';
+j++;
+}
+else
+{
+ciphertext[i] = plaintext[i];
+}
+}
+ciphertext[i] = '\0';
+printf("Encrypted text: %s\n", ciphertext);
+return 0;
+}
+```
 ## OUTPUT
+<img width="306" height="153" alt="image" src="https://github.com/user-attachments/assets/bddfee2a-7a36-4cdb-a451-424f8f843d6f" />
 
 ## RESULT
+Thus the implementation of vignere cipher had been executed successfully
